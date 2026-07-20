@@ -10,7 +10,7 @@ cart_bp = Blueprint('cart', __name__)
 def get_cart(user_id):
     try:
         cart_items = Cart.query.filter_by(user_id=user_id).all()
-        total = sum(float(item.product.price) * item.quantity for item in cart_items if item.product)
+        total = sum((float(item.product.price) * (1 - (item.product.discount_percent or 0) / 100.0)) * item.quantity for item in cart_items if item.product)
         return success_response({
             'items': [item.to_dict() for item in cart_items],
             'total': round(total, 2),
@@ -26,16 +26,17 @@ def add_to_cart():
         user_id = data.get('user_id')
         product_id = data.get('product_id')
         quantity = data.get('quantity', 1)
+        selected_size = data.get('selected_size')
 
         product = Product.query.get(product_id)
         if not product or product.stock_quantity < quantity:
             return error_response('Insufficient stock or product not found', 400)
 
-        existing = Cart.query.filter_by(user_id=user_id, product_id=product_id).first()
+        existing = Cart.query.filter_by(user_id=user_id, product_id=product_id, selected_size=selected_size).first()
         if existing:
             existing.quantity += quantity
         else:
-            new_item = Cart(user_id=user_id, product_id=product_id, quantity=quantity)
+            new_item = Cart(user_id=user_id, product_id=product_id, quantity=quantity, selected_size=selected_size)
             db.session.add(new_item)
         
         db.session.commit()

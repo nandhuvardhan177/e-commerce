@@ -9,6 +9,7 @@ class Config:
     DB_PASSWORD = os.getenv('DB_PASSWORD', 'root')
     DB_NAME = os.getenv('DB_NAME', 'ecommerce_db')
 
-    SQLALCHEMY_DATABASE_URI = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}/{DB_NAME}"
+    # Use SQLite for testing if MySQL is not available
+    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', 'sqlite:///ecommerce.db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key')

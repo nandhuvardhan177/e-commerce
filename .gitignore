@@ -1,19 +1,15 @@
-# Environment files
-.env
-
-# Node modules
 node_modules/
-
-# Python virtual environment
 venv/
-
-# Python cache
+.env
 __pycache__/
-
-# Build folders
+*.pyc
+.pytest_cache/
+instance/
+.coverage
+htmlcov/
 dist/
 build/
-
-# OS files
+*.egg-info/
+.venv/
 .DS_Store
-Thumbs.db
+*.log
