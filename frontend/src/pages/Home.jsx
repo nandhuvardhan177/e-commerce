@@ -2,18 +2,37 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import Loader from '../components/Loader';
-import { productAPI } from '../services/api';
+import { productAPI, categoryAPI } from '../services/api';
+
+const CATEGORY_ICONS = {
+  'Clothing': '👕', 'Home & Kitchen': '🏠', 'Garden': '🌱',
+  'Jewelry': '💍', 'Mobiles': '📱', 'Laptops': '💻',
+  'Watches': '⌚', 'Books': '📚', 'Beauty': '💄',
+  'Shoes': '👟', 'Bags': '👜', 'Toys': '🧸'
+};
+
+const CATEGORY_BADGES = {
+  'Mobiles': 'Hot', 'Laptops': 'New', 'Clothing': 'Trending',
+  'Beauty': 'Popular', 'Toys': 'Fun'
+};
 
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchProducts = async () => {
+    const fetchData = async () => {
       try {
-        const res = await productAPI.getAllProducts();
-        if (res.data.success) {
-          setFeaturedProducts(res.data.data.products);
+        const [prodRes, catRes] = await Promise.all([
+          productAPI.getAllProducts(),
+          categoryAPI.getAllCategories()
+        ]);
+        if (prodRes.data.success) {
+          setFeaturedProducts(prodRes.data.data.products);
+        }
+        if (catRes.data.success) {
+          setCategories(catRes.data.data);
         }
       } catch (err) {
         console.error(err);
@@ -21,7 +40,7 @@ export default function Home() {
         setIsLoading(false);
       }
     };
-    fetchProducts();
+    fetchData();
   }, []);
 
   return (
@@ -55,10 +74,10 @@ export default function Home() {
               </svg>
             </Link>
             <Link
-              to="/products?category=2"
+              to="/products?search=Clothing"
               className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/10 text-white px-8 py-4 rounded-xl text-sm font-bold backdrop-blur-sm transition-all"
             >
-              👗 Fashion
+              👗 Clothing
             </Link>
           </div>
 
@@ -104,28 +123,26 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { name: 'Electronics', description: 'Phones, laptops, audio gear, and smart home gadgets from leading tech brands.', icon: '📱', categoryId: 1, badge: 'Hot' },
-              { name: 'Fashion', description: 'Curated clothing, footwear, and accessories for men and women from premium labels.', icon: '👗', categoryId: 2, badge: 'Trending' },
-              { name: 'Home & Living', description: 'Upgrade your space with premium kitchen appliances and home essentials.', icon: '🏠', categoryId: 3, badge: 'New' },
-            ].map((cat, idx) => (
+            {categories.slice(0, 9).map((cat) => (
               <Link
-                key={idx}
-                to={`/products?category=${cat.categoryId}`}
+                key={cat.id}
+                to={`/products?category=${cat.id}`}
                 className="group relative flex flex-col justify-between items-start bg-slate-50 hover:bg-white border border-slate-100 rounded-3xl p-8 hover:shadow-xl hover:border-slate-200/80 transition-all duration-300"
               >
-                <span className="absolute top-5 right-5 bg-brand-50 text-brand-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-brand-100">
-                  {cat.badge}
-                </span>
+                {CATEGORY_BADGES[cat.name] && (
+                  <span className="absolute top-5 right-5 bg-brand-50 text-brand-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-brand-100">
+                    {CATEGORY_BADGES[cat.name]}
+                  </span>
+                )}
                 <div>
                   <div className="w-14 h-14 rounded-2xl bg-white border border-slate-100 flex items-center justify-center text-3xl shadow-sm mb-6 group-hover:scale-110 transition-transform">
-                    {cat.icon}
+                    {CATEGORY_ICONS[cat.name] || '📦'}
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">
                     {cat.name}
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed mb-6">
-                    {cat.description}
+                    Explore our {cat.name.toLowerCase()} collection featuring top brands and latest arrivals.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 group-hover:text-brand-700">
@@ -209,10 +226,10 @@ export default function Home() {
               Start Shopping
             </Link>
             <Link
-              to="/products?category=1"
+              to="/products?search=Mobiles"
               className="bg-slate-50 hover:bg-slate-100 text-slate-800 px-8 py-3.5 rounded-xl text-sm font-bold border border-slate-200 transition-all"
             >
-              📱 New Electronics
+              📱 New Mobiles
             </Link>
           </div>
         </div>

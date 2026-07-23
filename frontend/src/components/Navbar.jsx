@@ -92,8 +92,8 @@ export default function Navbar() {
                       className="flex items-center gap-3 px-4 py-2.5 text-sm text-surface-300 hover:bg-surface-700 hover:text-brand-400 transition-colors"
                       onClick={() => setIsDropdownOpen(false)}
                     >
-                      <span className="text-base">
-                        {cat.name === 'Electronics' ? '📱' : cat.name === 'Fashion' ? '👗' : cat.name === 'Home & Kitchen' ? '🏠' : cat.name === 'Sports & Outdoors' ? '⚽' : cat.name === 'Books' ? '📚' : cat.name === 'Toys & Games' ? '🧸' : cat.name === 'Health & Beauty' ? '💄' : cat.name === 'Automotive' ? '🚗' : cat.name === 'Garden & Tools' ? '🌱' : cat.name === 'Pet Supplies' ? '🐶' : '📦'}
+                       <span className="text-base">
+                        {cat.name === 'Clothing' ? '👕' : cat.name === 'Home & Kitchen' ? '🏠' : cat.name === 'Garden' ? '🌱' : cat.name === 'Jewelry' ? '💍' : cat.name === 'Mobiles' ? '📱' : cat.name === 'Laptops' ? '💻' : cat.name === 'Watches' ? '⌚' : cat.name === 'Books' ? '📚' : cat.name === 'Beauty' ? '💄' : cat.name === 'Shoes' ? '👟' : cat.name === 'Bags' ? '👜' : cat.name === 'Toys' ? '🧸' : '📦'}
                       </span>
                       {cat.name}
                     </Link>

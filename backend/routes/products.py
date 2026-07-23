@@ -9,7 +9,7 @@ products_bp = Blueprint('products', __name__)
 def get_products():
     try:
         page = request.args.get('page', 1, type=int)
-        per_page = request.args.get('per_page', 12, type=int)
+        per_page = request.args.get('per_page', 100, type=int)
         search = request.args.get('search', '')
         category_id = request.args.get('category', type=int)
         gender = request.args.get('gender', '')

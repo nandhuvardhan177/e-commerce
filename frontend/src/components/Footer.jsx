@@ -54,9 +54,9 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: 'All Products', to: '/products' },
-                { label: 'Electronics', to: '/products?category=1' },
-                { label: 'Fashion', to: '/products?category=2' },
-                { label: 'Home & Living', to: '/products?category=3' },
+                { label: 'Mobiles', to: '/products?search=Mobiles' },
+                { label: 'Laptops', to: '/products?search=Laptops' },
+                { label: 'Clothing', to: '/products?search=Clothing' },
               ].map((link) => (
                 <li key={link.label}>
                   <Link to={link.to} className="text-sm text-slate-400 hover:text-white transition-colors font-medium">

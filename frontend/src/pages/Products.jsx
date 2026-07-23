@@ -55,11 +55,15 @@ export default function Products() {
     fetchData();
   }, [filters]);
 
+  const genderCategories = ['Clothing'];
+
   const handleFilterChange = (key, value) => {
     const newFilters = { ...filters, [key]: value };
-    // Reset gender if category changes from Fashion
-    if (key === 'category' && value !== '2') {
-      newFilters.gender = '';
+    if (key === 'category') {
+      const cat = categories.find(c => c.id === Number(value));
+      if (!cat || !genderCategories.includes(cat.name)) {
+        newFilters.gender = '';
+      }
     }
     setFilters(newFilters);
 
@@ -145,8 +149,11 @@ export default function Products() {
                 </div>
               </div>
 
-              {/* Gender Filter (Only shown when Fashion category is selected) */}
-              {filters.category === '2' && (
+              {/* Gender Filter (Only shown for Clothing/Dresses categories) */}
+              {(() => {
+                const cat = categories.find(c => c.id === Number(filters.category));
+                return cat && genderCategories.includes(cat.name);
+              })() && (
                 <div className="mb-6 border-t border-slate-100 pt-6">
                   <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Gender</label>
                   <div className="space-y-2.5">
